@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import TodoItem from "./components/TodoItem";
 import initialTodos from "./data/initialTodos";
 import "./App.css";
@@ -10,10 +10,26 @@ const PRIORITY_CONFIG = {
 };
 
 function App() {
-  const [todos, setTodos] = useState(initialTodos);
+  // localStorage에 저장된 데이터가 있으면 불러오고, 없으면 initialTodos 사용
+  const [todos, setTodos] = useState(() => {
+    const saved = localStorage.getItem("todos");
+    return saved ? JSON.parse(saved) : initialTodos;
+  });
   const [input, setInput] = useState("");
   const [priority, setPriority] = useState("MEDIUM");
   const [filter, setFilter] = useState("ALL");
+
+  // input 자동 focus (선택 구현)
+  const inputRef = useRef(null);
+  useEffect(() => {
+    inputRef.current.focus();
+  }, []);
+
+  // todos가 변경될 때만 localStorage에 저장
+  useEffect(() => {
+    console.log("todos 변경됨 → localStorage 저장", todos);
+    localStorage.setItem("todos", JSON.stringify(todos));
+  }, [todos]);
 
   const addTodo = () => {
     const trimmed = input.trim();
@@ -80,6 +96,7 @@ function App() {
         {/* Input */}
         <div className="input-area">
           <input
+            ref={inputRef}
             className="text-input"
             value={input}
             onChange={(e) => setInput(e.target.value)}
