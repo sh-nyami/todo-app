@@ -14,15 +14,17 @@ function formatDate(date) {
 }
 
 function TodoItem({ todo, onDelete, onToggle }) {
-  const p = PRIORITY_CONFIG[todo.priority];
+  // API 서버는 priority가 없으므로 기본값 MEDIUM 사용
+  const priority = todo.priority || "MEDIUM";
+  const p = PRIORITY_CONFIG[priority];
 
   return (
     <div
-      className={`todo-item ${todo.done ? "done" : ""}`}
+      className={`todo-item ${todo.completed ? "done" : ""}`}
       style={{ "--accent": p.color, "--accent-bg": p.bg }}
     >
       <button className="checkbox" onClick={() => onToggle(todo.id)}>
-        {todo.done && (
+        {todo.completed && (
           <svg viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M1 5L4.5 8.5L11 1"
@@ -36,12 +38,9 @@ function TodoItem({ todo, onDelete, onToggle }) {
       </button>
 
       <div className="todo-body">
-        <span className="todo-text">{todo.text}</span>
+        <span className="todo-text">{todo.content}</span>
         <div className="todo-meta">
-          <span
-            className="priority-badge"
-            style={{ color: p.color, background: p.bg }}
-          >
+          <span className="priority-badge" style={{ color: p.color, background: p.bg }}>
             <span className="priority-dot" style={{ background: p.dot }} />
             {p.label}
           </span>
@@ -49,11 +48,7 @@ function TodoItem({ todo, onDelete, onToggle }) {
         </div>
       </div>
 
-      <button
-        className="delete-btn"
-        onClick={() => onDelete(todo.id)}
-        aria-label="삭제"
-      >
+      <button className="delete-btn" onClick={() => onDelete(todo.id)} aria-label="삭제">
         <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M2 2L12 12M12 2L2 12"
