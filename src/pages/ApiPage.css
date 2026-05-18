@@ -1,0 +1,107 @@
+.api-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.api-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+.api-status.loading {
+  background: #f0f0ff;
+  color: #6c63ff;
+}
+
+.api-status.error {
+  background: #fff0f3;
+  color: #ff4d6d;
+}
+
+.api-status.success {
+  background: #f0faf9;
+  color: #2a9d8f;
+}
+
+.status-icon {
+  font-size: 16px;
+}
+
+/* Spinner */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #c4c0ff;
+  border-top-color: #6c63ff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Post list */
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.post-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #fff;
+  border-radius: 14px;
+  border: 1.5px solid #f0f0f0;
+  transition: all 0.2s ease;
+}
+
+.post-item:hover {
+  border-color: #6c63ff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+.post-id {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6c63ff;
+  background: #f0f0ff;
+  padding: 2px 8px;
+  border-radius: 20px;
+  height: fit-content;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.post-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.post-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a2e;
+  font-family: "Noto Sans KR", sans-serif;
+  line-height: 1.4;
+}
+
+.post-content {
+  font-size: 12px;
+  color: #aaa;
+  font-family: "Noto Sans KR", sans-serif;
+  line-height: 1.5;
+}
