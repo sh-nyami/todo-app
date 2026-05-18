@@ -18,11 +18,11 @@ function TodoItem({ todo, onDelete, onToggle }) {
 
   return (
     <div
-      className={`todo-item ${todo.completed ? "completed" : ""}`}
+      className={`todo-item ${todo.done ? "done" : ""}`}
       style={{ "--accent": p.color, "--accent-bg": p.bg }}
     >
       <button className="checkbox" onClick={() => onToggle(todo.id)}>
-        {todo.completed && (
+        {todo.done && (
           <svg viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M1 5L4.5 8.5L11 1"

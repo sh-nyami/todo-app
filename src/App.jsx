@@ -25,7 +25,7 @@ function App() {
         text: trimmed,
         priority,
         createdAt: new Date().toISOString().slice(0, 10),
-        completed: false,
+        done: false,
       },
     ]);
     setInput("");
@@ -34,15 +34,15 @@ function App() {
   const deleteTodo = (id) => setTodos(todos.filter((t) => t.id !== id));
 
   const toggleTodo = (id) =>
-    setTodos(todos.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)));
+    setTodos(todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
 
   const filtered = todos.filter((t) => {
-    if (filter === "ACTIVE") return !t.completed;
-    if (filter === "DONE") return t.completed;
+    if (filter === "ACTIVE") return !t.done;
+    if (filter === "DONE") return t.done;
     return true;
   });
 
-  const doneCount = todos.filter((t) => t.completed).length;
+  const doneCount = todos.filter((t) => t.done).length;
   const progressPct = todos.length ? Math.round((doneCount / todos.length) * 100) : 0;
   const circumference = 94;
 
