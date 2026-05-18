@@ -39,9 +39,10 @@ function App() {
     }
   };
 
-  const toggleTodo = async (id) => {
+  // completed 현재값을 같이 넘겨줌
+  const toggleTodo = async (id, completed) => {
     try {
-      const updated = await todoApi.toggleTodo(id);
+      const updated = await todoApi.toggleTodo(id, completed);
       setTodos(todos.map((t) => (t.id === id ? updated : t)));
     } catch (error) {
       console.error("완료 상태 변경 실패:", error);

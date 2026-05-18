@@ -14,7 +14,6 @@ function formatDate(date) {
 }
 
 function TodoItem({ todo, onDelete, onToggle }) {
-  // API 서버는 priority가 없으므로 기본값 MEDIUM 사용
   const priority = todo.priority || "MEDIUM";
   const p = PRIORITY_CONFIG[priority];
 
@@ -23,7 +22,7 @@ function TodoItem({ todo, onDelete, onToggle }) {
       className={`todo-item ${todo.completed ? "done" : ""}`}
       style={{ "--accent": p.color, "--accent-bg": p.bg }}
     >
-      <button className="checkbox" onClick={() => onToggle(todo.id)}>
+      <button className="checkbox" onClick={() => onToggle(todo.id, todo.completed)}>
         {todo.completed && (
           <svg viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
